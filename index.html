@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Assista ao filme online.">
+  <title>CineDrive — Assistir</title>
+  <style>
+    :root { color-scheme: dark; --red: #e50914; --bg: #090909; --muted: #aaa; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #fff; background: var(--bg);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+    }
+    .topbar {
+      height: 72px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(20px, 6vw, 84px); background: rgba(0,0,0,.88);
+      border-bottom: 1px solid #222;
+    }
+    .brand { color: var(--red); font-size: 1.65rem; font-weight: 900; letter-spacing: -.06em; }
+    .tag { color: #bbb; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    main { width: min(1100px, 90vw); margin: 52px auto 70px; }
+    .eyebrow { color: var(--red); font-size: .75rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 10px 0 12px; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; }
+    .description { margin: 0 0 28px; color: var(--muted); line-height: 1.6; }
+    .player-shell {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+      background: #151515; border: 1px solid #303030; border-radius: 12px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.55);
+    }
+    iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .hint {
+      margin-top: 18px; padding: 15px 17px; border: 1px solid #292929;
+      border-radius: 8px; color: #aaa; font-size: .88rem; line-height: 1.55;
+      background: #111;
+    }
+    .hint strong { color: #eee; }
+    footer { padding: 24px 20px; text-align: center; color: #666; font-size: .78rem; border-top: 1px solid #222; }
+    @media (max-width: 600px) {
+      .topbar { height: 62px; }
+      main { margin-top: 35px; }
+      .player-shell { aspect-ratio: 16 / 9; border-radius: 7px; }
+      .tag { font-size: .65rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">CINEDRIVE</div>
+    <div class="tag">Cinema em qualquer lugar</div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Em destaque</div>
+    <h1 id="movie-title">Meu filme</h1>
+    <p class="description" id="movie-description">Prepare a pipoca e aproveite a sessão.</p>
+
+    <section class="player-shell" aria-label="Player do filme">
+      <iframe
+        id="drive-player"
+        src="https://drive.google.com/file/d/COLE_AQUI_O_ID_DO_ARQUIVO/preview"
+        allow="autoplay"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+        title="Player de vídeo do Google Drive">
+      </iframe>
+    </section>
+
+    <div class="hint">
+      <strong>Problemas para reproduzir?</strong> Confirme se o arquivo no Google Drive está
+      compartilhado como <strong>“Qualquer pessoa com o link — Leitor”</strong>.
+      Alguns vídeos podem levar alguns instantes para carregar.
+    </div>
+  </main>
+
+  <footer>© <span id="year"></span> CineDrive · Conteúdo hospedado no Google Drive</footer>
+
+  <script>
+    // Personalize estes três valores:
+    const CONFIG = {
+      titulo: "Meu filme",
+      descricao: "Prepare a pipoca e aproveite a sessão.",
+      driveFileId: "17-8esyF8FXJzcBzY06j6lRNoyZOxRgoD"
+    };
+
+    document.title = `${CONFIG.titulo} — CineDrive`;
+    document.getElementById("movie-title").textContent = CONFIG.titulo;
+    document.getElementById("movie-description").textContent = CONFIG.descricao;
+    document.getElementById("drive-player").src =
+      `https://drive.google.com/file/d/${encodeURIComponent(CONFIG.driveFileId)}/preview`;
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
